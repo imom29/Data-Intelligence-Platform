@@ -1,0 +1,64 @@
+<mxfile host="65bd71144e">
+    <diagram id="apicem-architecture" name="Apicem Architecture">
+        <mxGraphModel dx="2890" dy="1589" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="frontend" value="Frontend (React + TypeScript)&lt;div&gt;File upload&lt;/div&gt;&lt;div&gt;Query UI&lt;/div&gt;&lt;div&gt;Results + Charts&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="-60" y="180" width="250" height="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="backend" value="Backend API (FastAPI)&amp;nbsp;&lt;div&gt;-/api/upload&lt;/div&gt;&lt;div&gt;-/api/query&lt;div&gt;- /api/datasets&lt;/div&gt;&lt;div&gt;-/api/logs&lt;/div&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="380" y="170" width="260" height="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="ai" value="AI Service&lt;div&gt;- SQL generation&lt;div&gt;- SQL correction&lt;div&gt;- Insight generation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="720" y="80" width="240" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="openai" value="OpenAI API&lt;div&gt;(LLM endpoint)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="1140" y="85" width="200" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="validator" value="SQL Validator (sqlglot)&lt;div&gt;- SELECT-only&lt;div&gt;- Schema reference checks" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="920" y="240" width="240" height="95" as="geometry"/>
+                </mxCell>
+                <mxCell id="duckdb" value="DuckDB (Analytical Engine)&lt;div&gt;- CSV ingestion&lt;div&gt;- Query execution" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="910" y="430" width="240" height="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="sqlite" value="SQLite (Metadata + Logs)&lt;div&gt;- datasets&lt;div&gt;- query_logs" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="410" y="-50" width="200" height="95" as="geometry"/>
+                </mxCell>
+                <mxCell id="uploads" value="Upload Storage (/tmp)&lt;div&gt;CSV files (TTL cleanup)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff;strokeColor=#666;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="190" y="360" width="260" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" value="HTTP (REST/JSON)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" parent="1" source="frontend" target="backend" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" value="Prompt + context" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" parent="1" source="backend" target="ai" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e3" value="Chat completion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" parent="1" source="ai" target="openai" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e4" value="SQL candidate" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" parent="1" source="backend" target="validator" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e5" value="Validated SQL" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" parent="1" source="validator" target="duckdb" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e6" value="Dataset metadata + logs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" parent="1" source="backend" target="sqlite" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e7" value="CSV read/write" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" parent="1" source="backend" target="uploads" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e8" value="CSV ingestion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" parent="1" source="uploads" target="duckdb" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e9" value="Rows + stats" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;dashed=1;" parent="1" source="duckdb" target="backend" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e10" value="Query result payload" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;dashed=1;" parent="1" source="backend" target="frontend" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
